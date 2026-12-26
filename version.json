@@ -1,6 +1,6 @@
 {
- "code": 12,
- "nom": "1.11",
- "notes": "Les sorties s'affichent avec un petit calendrier.",
- "sha256": "6245dfb028f448ddb5ead6989951b59725838e0c9813feeada52022664a70657"
+ "code": 13,
+ "nom": "1.12",
+ "notes": "Version d'essai de la mise à jour, rien ne change dans l'appli.",
+ "sha256": "057c96295e45bee369ef7e30124db6fe0ece3b5b1e337735f6b8bd94c4c27404"
 }
