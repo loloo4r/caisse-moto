@@ -1,6 +1,6 @@
 {
- "code": 17,
- "nom": "1.16",
- "notes": "L'appli s'appelle maintenant Trackdays O4R. Tes comptes ne changent pas.",
- "sha256": "dbde9b2dbe474b2017353ce782e0d18f07f9e6a0f582934721cdabde6bfcef08"
+ "code": 18,
+ "nom": "1.17",
+ "notes": "Nouveau fond néon, et l'appli passe en thème sombre. Tes comptes ne changent pas.",
+ "sha256": "b44a06f8a558da33e55c8339a5ada9b0f8c8cd9a7c51a77d86ad7afbd0e18e52"
 }
