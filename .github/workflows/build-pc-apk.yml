@@ -1,0 +1,54 @@
+name: Ma Gym Assise - PC et Android
+
+on:
+  push:
+    paths: ['gym-assise/**', '.github/workflows/build-pc-apk.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: gym-assise
+
+jobs:
+  windows:
+    name: Windows (.exe)
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: gym-assise/package-lock.json }
+      - run: npm ci
+      - run: npm test
+      - run: npm run pc:exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ma-Gym-Assise-Windows
+          path: gym-assise/release/*.exe
+          if-no-files-found: error
+
+  android:
+    name: Android (.apk)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: gym-assise/package-lock.json }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci
+      - run: npm run android:sync
+      - run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../Ma-Gym-Assise.apk
+        working-directory: gym-assise/android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ma-Gym-Assise-Android
+          path: gym-assise/Ma-Gym-Assise.apk
+          if-no-files-found: error

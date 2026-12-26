@@ -1,0 +1,17 @@
+appId: fr.magymassise.app
+productName: Ma Gym Assise
+directories: { output: release, buildResources: electron }
+# Tout le code de l'application est déjà réuni dans dist/index.html : aucun module npm à embarquer.
+files: [dist/**, electron/main.cjs, electron/icon.png, package.json, '!node_modules/**']
+electronLanguages: [fr]
+win:
+  icon: electron/icon.png
+  target: [nsis, portable]
+nsis:
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: always
+  installerLanguages: [fr_FR]
+  artifactName: Ma-Gym-Assise-Installateur-${version}.exe
+portable:
+  artifactName: Ma-Gym-Assise-Portable-${version}.exe
