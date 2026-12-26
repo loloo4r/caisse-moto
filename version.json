@@ -1,6 +1,6 @@
 {
- "code": 19,
- "nom": "1.18",
- "notes": "Nouvelle icône, avec le même fond néon que l'appli. Tes comptes ne changent pas.",
- "sha256": "37a44029d3c07d41e0207ee703218df934dca29f75bcd00c03dec867748964b8"
+ "code": 20,
+ "nom": "1.19",
+ "notes": "Comptes partagés entre deux téléphones. Va dans Bilan, puis touche Se connecter.",
+ "sha256": "6e4a6e654936f08e6b8ee3128ac099b04fa92d4761627ca35a4128c8caa673b5"
 }
