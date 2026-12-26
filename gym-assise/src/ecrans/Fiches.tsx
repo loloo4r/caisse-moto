@@ -1,19 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { EXERCICES, consignes, type Exercice, type IdExo } from '../data/exercices';
 import { Anatomie } from '../figures/Anatomie';
-import { dire, taire } from '../lib/voix';
+import { dire, taire, useLecture } from '../lib/voix';
 import { Bouton, Liste, Page } from '../ui';
 import { Demo } from './Demo';
 
 export function Ecouter({ texte, className }: { texte: string; className?: string }) {
-  const [lit, setLit] = useState(false);
+  const lit = useLecture();
   useEffect(() => taire, []);
   return (
-    <Bouton ton="bleu" className={className} onClick={() => {
-      if (lit) { taire(); setLit(false); return; }
-      setLit(true);
-      dire(texte).then(() => setLit(false));
-    }}>{lit ? '⏹ Arrêter la lecture' : '🔊 Écouter les consignes'}</Bouton>
+    <Bouton ton="bleu" className={className} onClick={() => { if (lit) taire(); else dire(texte); }}>{lit ? '⏹ Arrêter la lecture' : '🔊 Écouter les consignes'}</Bouton>
   );
 }
 
@@ -61,7 +57,7 @@ export function Fiche({ e, aller, retour }: { e: Exercice; aller: (id: IdExo) =>
           <Liste type="oui" items={[...e.faire, 'Soufflez pendant l’effort, inspirez au retour.']} />
         </div>
         <Muscles e={e} />
-        <p className="rounded-3xl border-2 border-nuit/40 bg-white p-6"><strong>Trop difficile ?</strong> Laissez plus de mou, ou faites le même mouvement sans élastique. C’est déjà un bon exercice.</p>
+        <p className="rounded-3xl border-2 border-nuit/40 bg-white p-6"><strong>Trop difficile ?</strong> Laissez plus de mou, ou choisissez « Sans élastique » avant de démarrer votre séance. C’est déjà un bon exercice.</p>
       </div>
       <Bouton className="mt-8 w-full sm:w-auto" onClick={() => aller(suivant.id)}>Exercice suivant : {suivant.nom} <span aria-hidden>→</span></Bouton>
     </Page>

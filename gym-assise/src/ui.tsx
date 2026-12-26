@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { Component, useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 
 const TONS = {
   bleu: 'border-action bg-action text-white hover:bg-[#0C3F92]',
@@ -44,18 +44,49 @@ export function Liste({ items, type }: { items: string[]; type: 'oui' | 'non' | 
   );
 }
 
-/** Question posée dans la page, par-dessus l'écran. */
+/** Question posée dans une vraie boîte de dialogue : le clavier reste dedans, Échap équivaut à « non ». */
 export function Question({ titre, texte, oui, non, onOui, onNon }: { titre: string; texte: string; oui: string; non: string; onOui: () => void; onNon: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => { if (!ref.current?.open) ref.current?.showModal(); }, []);
   return (
-    <div role="dialog" aria-modal="true" aria-label={titre} className="fixed inset-0 z-20 flex items-center justify-center overflow-auto bg-nuit/70 p-4">
-      <div className="w-full max-w-xl rounded-3xl bg-white p-7">
-        <h2 className="text-[30px] font-bold leading-tight">{titre}</h2>
-        <p className="my-5">{texte}</p>
-        <div className="grid gap-4">
-          <Bouton ton="bleu" autoFocus onClick={onNon}>{non}</Bouton>
-          <Bouton onClick={onOui}>{oui}</Bouton>
-        </div>
+    <dialog ref={ref} aria-label={titre} onCancel={(e) => { e.preventDefault(); onNon(); }}
+      className="w-[calc(100%-2rem)] max-w-xl rounded-3xl bg-white p-7 text-nuit backdrop:bg-nuit/70">
+      <h2 className="text-[30px] font-bold leading-tight">{titre}</h2>
+      <p className="my-5">{texte}</p>
+      <div className="grid gap-4">
+        <Bouton ton="bleu" autoFocus onClick={onNon}>{non}</Bouton>
+        <Bouton onClick={onOui}>{oui}</Bouton>
+      </div>
+    </dialog>
+  );
+}
+
+/** Choix entre deux ou trois gros boutons. */
+export function Options<T extends string | number | boolean>({ titre, valeur, options, choisir }: { titre: string; valeur: T; options: [T, string][]; choisir: (v: T) => void }) {
+  return (
+    <div role="group" aria-label={titre}>
+      <p className="mb-2 text-[24px] font-bold">{titre}</p>
+      <div className="flex flex-wrap gap-3">
+        {options.map(([v, nom]) => (
+          <Bouton key={nom} ton={v === valeur ? 'bleu' : 'clair'} aria-pressed={v === valeur} onClick={() => choisir(v)}>{v === valeur && <span aria-hidden>✓ </span>}{nom}</Bouton>
+        ))}
       </div>
     </div>
   );
+}
+
+/** Si un écran plante, un gros bouton pour relancer plutôt qu'une page blanche. */
+export class Secours extends Component<{ children: ReactNode }, { panne: boolean }> {
+  state = { panne: false };
+  static getDerivedStateFromError() { return { panne: true }; }
+  render() {
+    if (!this.state.panne) return this.props.children;
+    return (
+      <main className="mx-auto max-w-xl p-8">
+        <h1 className="mb-4 text-[34px] font-bold leading-tight">Un petit problème est survenu</h1>
+        <p className="mb-6">Relâchez la bande, puis relancez l’application. Votre suivi est conservé.</p>
+        <Bouton ton="vert" className="w-full" onClick={() => location.reload()}>Relancer l’application</Bouton>
+      </main>
+    );
+  }
 }

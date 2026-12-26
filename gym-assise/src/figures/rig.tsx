@@ -43,6 +43,9 @@ export function articuler(a: P, b: P, l1: number, l2: number, sens: 1 | -1): [P,
 
 const Miroir = createContext(false);
 
+/** Vrai quand la séance se fait sans élastique : bande et poignées disparaissent des dessins. */
+export const SansElastique = createContext(false);
+
 /** Cadre du dessin. `compact` recadre sur le personnage et masque les légendes. */
 const Compact = createContext(false);
 
@@ -315,6 +318,7 @@ export function Muscle({ d, l = 20, force = 1 }: { d: string; l?: number; force?
 
 /** Bande bleue ; `mou` fait pendre le brin. */
 export function Bande({ p, mou = 0, l = 13 }: { p: P[]; mou?: number; l?: number }) {
+  if (useContext(SansElastique)) return null;
   const d = p.length === 2
     ? `M${p[0]} Q${(p[0][0] + p[1][0]) / 2} ${(p[0][1] + p[1][1]) / 2 + mou * 2} ${p[1]}`
     : `M${p.map(String).join(' L')}`;
@@ -336,6 +340,7 @@ export function attache(main: P, vers: P, d = 40): P {
 
 /** Poignée noire : barre tenue en main, sangle en triangle et anneau du côté de la bande. */
 export function Poignee({ main, vers }: { main: P; vers: P }) {
+  if (useContext(SansElastique)) return null;
   const a = (Math.atan2(vers[1] - main[1], vers[0] - main[0]) * 180) / Math.PI;
   return (
     <g transform={`translate(${main[0]} ${main[1]}) rotate(${a})`}>

@@ -1,6 +1,8 @@
-import { Bande, Croix, Fleche, Legende, Muscle, Poignee, Profil, ROUGE, Scene, attache, lerp, mix, resoudre, type P, type PoseProfil, type PropsDessin } from '../rig';
+import { useContext } from 'react';
+import { SansElastique, Bande, Croix, Fleche, Legende, Muscle, Poignee, Profil, ROUGE, Scene, attache, lerp, mix, resoudre, type P, type PoseProfil, type PropsDessin } from '../rig';
 
 export function FlexionBiceps({ t, mode, compact }: PropsDessin) {
+  const sans = useContext(SansElastique);
   const erreur = mode === 'erreur';
   const x = erreur ? 46 : 0;
   // Coude fixe contre la taille : seule la main tourne autour de lui.
@@ -38,7 +40,7 @@ export function FlexionBiceps({ t, mode, compact }: PropsDessin) {
           <Fleche p={[[60, 85], [50, 380], [196, 386]]} />
           <Legende x={238} y={55} t="COUDES COLLÉS AU CORPS" />
           <Fleche p={[[385, 700], [385, 652]]} />
-          <Legende x={350} y={722} t="PIEDS SUR LA BANDE" />
+          <Legende x={350} y={722} t={sans ? 'PIEDS BIEN À PLAT' : 'PIEDS SUR LA BANDE'} />
         </>
       )}
     </Scene>

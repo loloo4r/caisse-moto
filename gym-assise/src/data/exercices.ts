@@ -20,6 +20,9 @@ export type Exercice = {
   zones: Zone[];
   Dessin: ComponentType<PropsDessin>;
   installation: string[];
+  /** Installation et erreurs quand on travaille sans élastique. */
+  installationSans: string[];
+  eviterSans: string[];
   faire: string[];
   eviter: string[];
   /** Verbe court affiché et dit pendant l'effort. */
@@ -46,6 +49,8 @@ export const EXERCICES: Exercice[] = [
       'Revenez lentement, sans vous laisser emporter par la bande.',
     ],
     eviter: ['Arrondir le dos.', 'Hausser les épaules vers les oreilles.', 'Relâcher la bande d’un coup.'],
+    installationSans: ['Asseyez-vous au fond de la chaise, le dos droit.', 'Tendez les jambes devant vous, sans bloquer les genoux. Les talons sont posés au sol.', 'Allongez les bras devant vous, poings fermés.'],
+    eviterSans: ['Arrondir le dos.', 'Hausser les épaules vers les oreilles.'],
     effort: 'Tirez', retour: 'Revenez',
   },
   {
@@ -62,6 +67,8 @@ export const EXERCICES: Exercice[] = [
       'Arrêtez avant que les coudes soient complètement tendus.',
     ],
     eviter: ['Décoller le dos et pencher le buste en avant.', 'Laisser la bande remonter vers le cou.', 'Bloquer les coudes tendus.'],
+    installationSans: ['Appuyez votre dos contre le dossier. Les pieds sont à plat.', 'Placez les poings à hauteur de poitrine, coudes pliés.'],
+    eviterSans: ['Décoller le dos et pencher le buste en avant.', 'Bloquer les coudes tendus.'],
     effort: 'Poussez', retour: 'Revenez',
   },
   {
@@ -78,6 +85,8 @@ export const EXERCICES: Exercice[] = [
       'Redescendez lentement.',
     ],
     eviter: ['Basculer le dos en arrière.', 'Avancer les coudes.', 'Soulever les pieds : la bande pourrait s’échapper.'],
+    installationSans: ['Asseyez-vous bien droit, les pieds à plat.', 'Fermez les poings, coudes contre la taille.'],
+    eviterSans: ['Basculer le dos en arrière.', 'Avancer les coudes.'],
     effort: 'Pliez', retour: 'Descendez',
   },
   {
@@ -94,6 +103,8 @@ export const EXERCICES: Exercice[] = [
       'Un petit écart suffit. Revenez lentement.',
     ],
     eviter: ['Monter les épaules vers les oreilles.', 'Crisper la nuque.', 'Lever les mains à hauteur du visage.'],
+    installationSans: ['Asseyez-vous bien droit, les pieds à plat.', 'Placez les poings devant la poitrine, coudes pliés.'],
+    eviterSans: ['Monter les épaules vers les oreilles.', 'Crisper la nuque.'],
     effort: 'Écartez', retour: 'Revenez',
   },
   {
@@ -110,6 +121,8 @@ export const EXERCICES: Exercice[] = [
       'Gardez le genou un peu souple à la fin, puis pliez lentement.',
     ],
     eviter: ['Glisser vers le bord de la chaise.', 'Laisser les mains avancer.', 'Tendre le genou brutalement jusqu’au blocage.'],
+    installationSans: ['Asseyez-vous tout au fond de la chaise, le dos droit.', 'Posez les mains sur les hanches. Un pied reste à plat au sol.', 'Levez un peu l’autre genou.'],
+    eviterSans: ['Glisser vers le bord de la chaise.', 'Tendre le genou brutalement jusqu’au blocage.'],
     effort: 'Poussez', retour: 'Pliez',
   },
   {
@@ -127,11 +140,22 @@ export const EXERCICES: Exercice[] = [
       'Rapprochez les genoux lentement.',
     ],
     eviter: ['Pencher le buste sur le côté.', 'Décoller les pieds du sol.', 'Laisser les genoux revenir d’un coup.'],
+    installationSans: ['Posez les pieds à plat et tenez l’assise de la chaise.', 'Au départ, les genoux sont écartés de la largeur des hanches.'],
+    eviterSans: ['Pencher le buste sur le côté.', 'Décoller les pieds du sol.'],
     effort: 'Écartez', retour: 'Revenez',
   },
 ];
 
 export const exo = (id: IdExo) => EXERCICES.find((e) => e.id === id)!;
+
+/** Le même exercice, avec les consignes sans élastique. */
+export function adapter(e: Exercice, sans: boolean): Exercice {
+  if (!sans) return e;
+  return {
+    ...e, poignees: false, installation: e.installationSans, eviter: e.eviterSans,
+    faire: e.faire.map((x) => (x.includes('bande') ? 'Revenez lentement, en contrôlant le mouvement.' : x)),
+  };
+}
 
 export function consignes(e: Exercice) {
   return [

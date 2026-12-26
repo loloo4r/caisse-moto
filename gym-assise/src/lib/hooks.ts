@@ -10,8 +10,10 @@ export function useChrono(actif: boolean, depart = 0) {
     let avant = performance.now();
     let id = requestAnimationFrame(function image(t) {
       // Un saut (application en arrière-plan) ne doit pas faire avancer la séance.
-      setS((x) => x + Math.min(0.25, Math.max(0, (t - avant) / 1000)));
+      // Calculé avant setS : React peut exécuter la fonction plus tard, quand `avant` a déjà changé.
+      const dt = Math.min(0.25, Math.max(0, (t - avant) / 1000));
       avant = t;
+      setS((x) => x + dt);
       id = requestAnimationFrame(image);
     });
     return () => cancelAnimationFrame(id);

@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { PROGRAMMES } from '../data/exercices';
 import { derouler } from './etapes';
-import { SUIVI_VIDE, basculer, cases, moisTermine, noterSeance, prochaine, semaineEnCours, total } from './suivi';
+import { SUIVI_VIDE, basculer, cases, conseilRepos, datesSemaine, moisTermine, noterRessenti, noterSeance, repriseValide, prochaine, semaineEnCours, total } from './suivi';
 
 test('une séance terminée se note dans la bonne semaine', () => {
   let s = noterSeance(SUIVI_VIDE, 'Dos et poitrine', 'B', '2026-03-23');
@@ -44,4 +44,19 @@ test('déroulé : échauffement 3 min, 2 séries, retour au calme 2 min', () => 
   expect(e.filter((x) => x.k === 'serie')).toHaveLength(3 * 2 + 4); // la presse se fait jambe par jambe
   expect(e.filter((x) => x.k === 'repos')).toHaveLength(4);
   expect(e.at(-1)!.k).toBe('fin');
+});
+
+test('ressenti, repos et reprise', () => {
+  let s = noterSeance(SUIVI_VIDE, 'Bras et épaules', 'B', '2026-01-29');
+  s = noterRessenti(s, 'dur');
+  expect(cases(s, 0, 'B')[1]?.ressenti).toBe('dur');
+  expect(conseilRepos(SUIVI_VIDE, 'B', '2026-01-29')).toBeNull();
+  expect(conseilRepos(s, 'B', '2026-01-29')).toMatch(/aujourd/);
+  expect(conseilRepos(s, 'B', '2026-01-30')).toBeNull();
+  expect(conseilRepos(s, 'A', '2026-01-30')).toMatch(/hier/);
+  expect(datesSemaine(s, 0)).toBe('du 29 janvier au 4 février');
+  expect(datesSemaine(s, 1)).toBe('du 5 au 11 février');
+  expect(repriseValide({ prog: 'B', n: 2, etape: 4, date: '2026-01-29' }, '2026-01-29')).toBe(true);
+  expect(repriseValide({ prog: 'B', n: 2, etape: 4, date: '2026-01-28' }, '2026-01-29')).toBe(false);
+  expect(repriseValide({}, '2026-01-29')).toBe(false);
 });

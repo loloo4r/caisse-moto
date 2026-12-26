@@ -1,17 +1,17 @@
 import { PROGRAMMES, exo, type IdProg } from '../data/exercices';
-import { prochaine, type Reglages, type Suivi } from '../lib/suivi';
-import { Bouton, Page } from '../ui';
+import { conseilRepos, prochaine, type Reglages, type Suivi } from '../lib/suivi';
+import { Bouton, Options, Page } from '../ui';
 
 export function Choix({ reglages, regler, suivi, partir, retour }: {
   reglages: Reglages; regler: (r: Partial<Reglages>) => void; suivi: Suivi; partir: (p: IdProg, seance: number) => void; retour: () => void;
 }) {
+  const repos = conseilRepos(suivi, reglages.prog);
   return (
     <Page titre="Choisir ma séance" retour={retour}>
-      <div className="mb-8 flex flex-wrap items-center gap-4">
-        <p className="text-[24px] font-bold">Répétitions par série :</p>
-        {([8, 10] as const).map((n) => (
-          <Bouton key={n} ton={reglages.reps === n ? 'bleu' : 'clair'} aria-pressed={reglages.reps === n} onClick={() => regler({ reps: n })}>{n}{n === 8 ? ' (pour débuter)' : ''}</Bouton>
-        ))}
+      {repos && <p className="mb-6 rounded-3xl border-[3px] border-action bg-white p-5">{repos}</p>}
+      <div className="mb-8 flex flex-wrap gap-x-12 gap-y-6">
+        <Options titre="Mon matériel" valeur={reglages.sans} choisir={(sans) => regler({ sans })} options={[[false, 'Avec élastique'], [true, 'Sans élastique']]} />
+        <Options titre="Répétitions par série" valeur={reglages.reps} choisir={(reps) => regler({ reps })} options={[[8, '8 (pour débuter)'], [10, '10']]} />
       </div>
       <div className="grid items-start gap-8 lg:grid-cols-2">
         {Object.values(PROGRAMMES).map((p) => {

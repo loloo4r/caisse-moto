@@ -1,11 +1,15 @@
 import { PROGRAMMES, type IdProg } from '../data/exercices';
 
-export type Fait = { date: string; titre: string };
-export type Suivi = { debut: string | null; semaines: (Fait | null)[][] };
-export type Reglages = { voix: boolean; prog: IdProg; reps: 8 | 10 };
+export type Ressenti = 'facile' | 'bien' | 'dur' | 'mal';
+export type Fait = { date: string; titre: string; ressenti?: Ressenti };
+/** `dernier` : place de la dernière séance terminée, pour y ajouter le ressenti. */
+export type Suivi = { debut: string | null; semaines: (Fait | null)[][]; dernier?: [number, number] };
+export type Reglages = { voix: boolean; prog: IdProg; reps: 8 | 10; grand: boolean; lente: boolean; sans: boolean };
+/** Séance interrompue, à reprendre le jour même. */
+export type EnCours = { prog: IdProg; n: number; etape: number; date: string };
 
 export const SUIVI_VIDE: Suivi = { debut: null, semaines: [[], [], [], []] };
-export const REGLAGES_DEFAUT: Reglages = { voix: true, prog: 'B', reps: 8 };
+export const REGLAGES_DEFAUT: Reglages = { voix: true, prog: 'B', reps: 8, grand: false, lente: false, sans: false };
 
 /** Date locale AAAA-MM-JJ (et non UTC : une séance du soir reste au bon jour). */
 export function jour(d = new Date()) {
@@ -34,7 +38,7 @@ export function basculer(s: Suivi, semaine: number, i: number, titre: string, au
   const semaines = s.semaines.map((l) => [...l]);
   while (semaines[semaine].length <= i) semaines[semaine].push(null);
   semaines[semaine][i] = semaines[semaine][i] ? null : { date: auj, titre };
-  return { debut: s.debut ?? auj, semaines };
+  return { ...s, debut: s.debut ?? auj, semaines };
 }
 
 /** Note une séance terminée dans la semaine en cours : case de son thème, sinon case suivante, sinon en supplément. */
@@ -44,8 +48,37 @@ export function noterSeance(s: Suivi, titre: string, prog: IdProg, auj = jour())
   let i = seances.length > 1 ? seances.findIndex((x) => x.titre === titre) : 0;
   if (s.semaines[w][i]) i = seances.length > 1 ? parSemaine : 1;
   while (s.semaines[w][i]) i++;
-  return basculer(s, w, i, titre, auj);
+  return { ...basculer(s, w, i, titre, auj), dernier: [w, i] };
 }
+
+export function noterRessenti(s: Suivi, ressenti: Ressenti): Suivi {
+  if (!s.dernier) return s;
+  const [w, i] = s.dernier;
+  return { ...s, semaines: s.semaines.map((l, a) => (a === w ? l.map((c, b) => (b === i && c ? { ...c, ressenti } : c)) : l)) };
+}
+
+/** Conseil de repos avant de démarrer, ou null. */
+export function conseilRepos(s: Suivi, prog: IdProg, auj = jour()): string | null {
+  const dates = s.semaines.flat().flatMap((c) => (c ? [c.date] : []));
+  if (!dates.length) return null;
+  const jours = Math.min(...dates.map((d) => ecart(d, auj)).filter((n) => n >= 0));
+  if (jours === 0) return 'Vous avez déjà fait une séance aujourd’hui. Bravo ! Le mieux est de vous reposer jusqu’à demain.';
+  if (jours === 1 && prog === 'A') return 'Vous avez fait une séance hier. Avec le programme A, un jour de repos entre deux séances est préférable.';
+  return null;
+}
+
+/** « du 5 au 11 janvier » */
+export function datesSemaine(s: Suivi, w: number): string | null {
+  if (!s.debut) return null;
+  const jourDe = (n: number) => { const d = enDate(s.debut!); d.setDate(d.getDate() + n); return d; };
+  const a = jourDe(w * 7);
+  const b = jourDe(w * 7 + 6);
+  const long = (d: Date) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+  return `du ${a.getMonth() === b.getMonth() ? a.getDate() : long(a)} au ${long(b)}`;
+}
+
+export const repriseValide = (r: Partial<EnCours>, auj = jour()): r is EnCours =>
+  r.date === auj && !!r.prog && r.prog in PROGRAMMES && !!PROGRAMMES[r.prog].seances[r.n ?? -1] && (r.etape ?? 0) > 0;
 
 export const total = (s: Suivi) => s.semaines.flat().filter(Boolean).length;
 

@@ -1,7 +1,7 @@
 {
   "name": "gym-assise",
   "productName": "Ma Gym Assise",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Renforcement musculaire doux sur chaise, hors connexion (PC Windows et Android)",

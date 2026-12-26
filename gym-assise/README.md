@@ -35,6 +35,9 @@ L'APK est créé dans `android/app/build/outputs/apk/debug/`. Pour une nouvelle 
 
 ## Bon à savoir
 
+- **Sans élastique** : ce choix, avant la séance, adapte les dessins et les consignes. Idéal pour la première semaine.
+- **Séance interrompue** : elle peut être reprise le jour même depuis l'accueil.
+- **Clavier (PC)** : la barre d'espace met la séance en pause.
 - **Voix** : elle vient de l'appareil. Il faut une voix française installée (Android : *Synthèse vocale* ; Windows : *Heure et langue > Voix*). Sans voix, tout le reste fonctionne.
 - **Suivi** : il est enregistré uniquement sur l'appareil. Désinstaller l'application Android l'efface.
 - **Signature Android** : `android/app/debug.keystore` est une clé de test, publique. Elle convient à un usage familial, pas à une publication sur le Play Store.

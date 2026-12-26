@@ -19,3 +19,6 @@ svg text { font-family: Atkinson, Arial, sans-serif; }
 @keyframes appel { 50% { opacity: .8; } }
 .fleche { animation: appel 1.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .fleche { animation: none; } }
+
+/* Textes très grands sur téléphone : dessin réduit pour garder le rythme visible sans défiler. */
+@media (max-width: 1023px) { .tres-grand .dessin-seance { max-height: 25vh; } }
