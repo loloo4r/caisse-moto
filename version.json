@@ -1,6 +1,6 @@
 {
- "code": 18,
- "nom": "1.17",
- "notes": "Nouveau fond néon, et l'appli passe en thème sombre. Tes comptes ne changent pas.",
- "sha256": "b44a06f8a558da33e55c8339a5ada9b0f8c8cd9a7c51a77d86ad7afbd0e18e52"
+ "code": 19,
+ "nom": "1.18",
+ "notes": "Nouvelle icône, avec le même fond néon que l'appli. Tes comptes ne changent pas.",
+ "sha256": "37a44029d3c07d41e0207ee703218df934dca29f75bcd00c03dec867748964b8"
 }
