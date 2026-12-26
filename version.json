@@ -1,6 +1,6 @@
 {
- "code": 15,
- "nom": "1.14",
- "notes": "Version d'essai de la mise à jour, rien ne change dans l'appli.",
- "sha256": "b16551cf72e5c33e908ac4a57bad37eb329ab88b72a9dffd32b523d6961eebb8"
+ "code": 16,
+ "nom": "1.15",
+ "notes": "L'appli s'anime : écrans, barres du bilan et menu bougent en douceur. Tes comptes ne changent pas.",
+ "sha256": "502f6949b85b969d8c7368fb92f19c5b042cfd9e2b1623ccf40c8ea53f88eb99"
 }
