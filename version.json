@@ -1,6 +1,6 @@
 {
- "code": 14,
- "nom": "1.13",
+ "code": 15,
+ "nom": "1.14",
  "notes": "Version d'essai de la mise à jour, rien ne change dans l'appli.",
- "sha256": "c67f190f38b4f61243e9850b3fd6d748000e73e13507559c631830ba0c7291c7"
+ "sha256": "b16551cf72e5c33e908ac4a57bad37eb329ab88b72a9dffd32b523d6961eebb8"
 }
