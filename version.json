@@ -1,6 +1,6 @@
 {
- "code": 16,
- "nom": "1.15",
- "notes": "L'appli s'anime : écrans, barres du bilan et menu bougent en douceur. Tes comptes ne changent pas.",
- "sha256": "502f6949b85b969d8c7368fb92f19c5b042cfd9e2b1623ccf40c8ea53f88eb99"
+ "code": 17,
+ "nom": "1.16",
+ "notes": "L'appli s'appelle maintenant Trackdays O4R. Tes comptes ne changent pas.",
+ "sha256": "dbde9b2dbe474b2017353ce782e0d18f07f9e6a0f582934721cdabde6bfcef08"
 }
