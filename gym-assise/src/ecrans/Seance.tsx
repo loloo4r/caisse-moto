@@ -23,7 +23,7 @@ function useAnnonce(voix: boolean, texte: string) {
   useEffect(() => { if (voix) dire(texte); return taire; }, []);
 }
 
-const DUO = 'grid items-start gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-8';
+const DUO = 'grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-8';
 const DESSIN = 'dessin-seance w-full rounded-3xl border-[6px] border-ok bg-white p-1 [aspect-ratio:600/505]';
 
 function Jauge({ part, c }: { part: number; c: string }) {
@@ -145,7 +145,7 @@ function Serie({ e, reps, ...c }: Commun & { e: Extract<Etape, { k: 'serie' }>; 
           </div>
         ) : (
           <div className="rounded-3xl p-5 text-white" style={{ background: couleur }}>
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-x-3">
               <p className="text-[36px] font-bold leading-none">{effort ? 'Soufflez' : 'Inspirez'}</p>
               <p className="whitespace-nowrap text-[24px]"><strong className="text-[44px] leading-none">{rep}</strong> sur {reps}</p>
             </div>
