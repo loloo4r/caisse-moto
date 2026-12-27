@@ -1,6 +1,6 @@
 {
- "code": 20,
- "nom": "1.19",
- "notes": "Comptes partagés entre deux téléphones. Va dans Bilan, puis touche Se connecter.",
- "sha256": "6e4a6e654936f08e6b8ee3128ac099b04fa92d4761627ca35a4128c8caa673b5"
+ "code": 21,
+ "nom": "1.20",
+ "notes": "Rappels sur chaque roulage : paiement des clients à J-18, paiement de l'organisation à J-16.",
+ "sha256": "134acd48b436c9b6760f503f148ba205d23f9654925a7ccce680554318b46bca"
 }
