@@ -1,6 +1,6 @@
 {
- "code": 24,
- "nom": "1.23",
- "notes": "Le tarif client s'affiche à côté de chaque roulage.",
- "sha256": "6ceea6d9cc6489760241b22e45b39a0a61ec70de0775eaf075817d9fc94d092d"
+ "code": 25,
+ "nom": "1.24",
+ "notes": "Dons de sponsors : saisis les montants reçus et vois ce qu'il reste pour les frais du staff.",
+ "sha256": "05029a1bc055b430fd74b00485a9060b6dfb2e518154ebe86577a55439178164"
 }
