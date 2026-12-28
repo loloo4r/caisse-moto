@@ -1,6 +1,6 @@
 {
- "code": 25,
- "nom": "1.24",
- "notes": "Dons de sponsors : saisis les montants reçus et vois ce qu'il reste pour les frais du staff.",
- "sha256": "05029a1bc055b430fd74b00485a9060b6dfb2e518154ebe86577a55439178164"
+ "code": 26,
+ "nom": "1.25",
+ "notes": "Jauge « Bénéfice du roulage » dans chaque sortie : argent déposé par les clients, moins l'organisation.",
+ "sha256": "9802736b9cce961486b92d9f758a13587fe7313dff4fbe275427d4e06bf6d4c4"
 }
