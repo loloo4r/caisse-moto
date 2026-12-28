@@ -1,6 +1,6 @@
 {
- "code": 23,
- "nom": "1.22",
- "notes": "Tarifs par roulage : le prix du client et le coût du staff se remplissent tout seuls.",
- "sha256": "fbd5140e00d1234ef5d3217afe847cb9f91527c95a65df8186eaeb2db54dc981"
+ "code": 24,
+ "nom": "1.23",
+ "notes": "Le tarif client s'affiche à côté de chaque roulage.",
+ "sha256": "6ceea6d9cc6489760241b22e45b39a0a61ec70de0775eaf075817d9fc94d092d"
 }
