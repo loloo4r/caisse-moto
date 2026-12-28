@@ -1,6 +1,6 @@
 {
- "code": 22,
- "nom": "1.21",
- "notes": "Remise exceptionnelle dans la fiche client, ajoutée toute seule aux dépenses staff.",
- "sha256": "0a85a9290bee9d220f9798e0c2949d6c368b3702002f41b01e748265411c86a6"
+ "code": 23,
+ "nom": "1.22",
+ "notes": "Tarifs par roulage : le prix du client et le coût du staff se remplissent tout seuls.",
+ "sha256": "fbd5140e00d1234ef5d3217afe847cb9f91527c95a65df8186eaeb2db54dc981"
 }
