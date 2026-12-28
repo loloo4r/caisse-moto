@@ -1,6 +1,6 @@
 {
- "code": 21,
- "nom": "1.20",
- "notes": "Rappels sur chaque roulage : paiement des clients à J-18, paiement de l'organisation à J-16.",
- "sha256": "134acd48b436c9b6760f503f148ba205d23f9654925a7ccce680554318b46bca"
+ "code": 22,
+ "nom": "1.21",
+ "notes": "Remise exceptionnelle dans la fiche client, ajoutée toute seule aux dépenses staff.",
+ "sha256": "0a85a9290bee9d220f9798e0c2949d6c368b3702002f41b01e748265411c86a6"
 }
